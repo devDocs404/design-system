@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title-forma-color">
+  <title id="title-forma-color">3D Print Cost &amp; Electronics BOM Hub Icon</title>
+  <defs>
+    <clipPath id="clip-forma-master">
+      <rect x="4" y="4" width="248" height="248" rx="56"/>
+    </clipPath>
+  </defs>
+  <rect x="4" y="4" width="248" height="248" rx="56" fill="#5D459B"/>
+  <g clip-path="url(#clip-forma-master)" stroke="#443076" stroke-width="2.5" fill="none">
+    <path d="M73.3 4 L252 107.1 M4 24 L252 167.2 M4 84 L252 227.2 M4 144 L191.1 252"/>
+    <path d="M4 107.1 L182.7 4 M4 167.2 L252 24 M4 227.2 L252 84 M64.9 252 L252 144"/>
+  </g>
+  <g stroke="#141413" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="128,96 180,126 128,156 76,126" fill="#F6F1E6" stroke-width="10"/>
+    <polygon points="76,126 128,156 128,216 76,186" fill="#F6F1E6" stroke-width="10"/>
+    <polygon points="180,126 128,156 128,216 180,186" fill="#E4DCC8" stroke-width="10"/>
+    <line x1="89" y1="153" x2="115" y2="168" stroke-width="7.5"/>
+    <line x1="89" y1="173" x2="115" y2="188" stroke-width="7.5"/>
+    <line x1="128" y1="126" x2="146" y2="115.6" stroke="#F5B32E" stroke-width="8.5"/>
+    <circle cx="128" cy="126" r="6" fill="#F5B32E" stroke="#141413" stroke-width="5"/>
+    <rect x="104" y="38" width="48" height="22" rx="6" fill="#F5B32E" stroke-width="10"/>
+    <polygon points="111,60 145,60 133,81 123,81" fill="#F5B32E" stroke-width="10"/>
+  </g>
+</svg>

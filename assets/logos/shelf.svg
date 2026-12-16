@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title-shelf-color">
+  <title id="title-shelf-color">App Catalog &amp; Launcher Icon</title>
+  <defs>
+    <clipPath id="clip-shelf-master">
+      <rect x="4" y="4" width="248" height="248" rx="56"/>
+    </clipPath>
+  </defs>
+  <rect x="4" y="4" width="248" height="248" rx="56" fill="#168D53"/>
+  <g clip-path="url(#clip-shelf-master)" stroke="#106E40" stroke-width="2.5" fill="none">
+    <path d="M4 44 H252 M4 86 H252 M4 128 H252 M4 170 H252 M4 212 H252"/>
+    <path d="M44 4 V252 M86 4 V252 M128 4 V252 M170 4 V252 M212 4 V252"/>
+  </g>
+  <g transform="translate(0 4)" stroke="#141413" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="54" y="64" width="60" height="58" rx="10" fill="#F6F1E6" stroke-width="11"/>
+    <line x1="70" y1="84" x2="98" y2="84" stroke-width="8"/>
+    <line x1="70" y1="100" x2="88" y2="100" stroke-width="8"/>
+
+    <rect x="138" y="44" width="62" height="62" rx="10" fill="#F2A922" stroke-width="11"/>
+    <path d="M156 80 L169 67 L182 80" fill="none" stroke-width="8"/>
+    <line x1="169" y1="69" x2="169" y2="90" stroke-width="8"/>
+
+    <rect x="40" y="118" width="176" height="16" rx="6" fill="#F6F1E6" stroke-width="11"/>
+
+    <!-- Symmetrical 3 bottom cartridges (width 42, spaced evenly around x=128) -->
+    <rect x="54" y="146" width="42" height="44" rx="9" fill="#E4DCC8" stroke-width="10"/>
+    <rect x="107" y="146" width="42" height="44" rx="9" fill="#F6F1E6" stroke-width="10"/>
+    <rect x="160" y="146" width="42" height="44" rx="9" fill="#E4DCC8" stroke-width="10"/>
+
+    <rect x="40" y="188" width="176" height="16" rx="6" fill="#F6F1E6" stroke-width="11"/>
+  </g>
+</svg>

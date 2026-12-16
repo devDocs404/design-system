@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="en" data-app="calculator" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suite Design System — Specimen</title>
+  <link rel="stylesheet" href="dist/web/tokens.css">
+  <link rel="stylesheet" href="dist/web/base.css">
+  <style>
+    @font-face {
+      font-family: "Geist";
+      src: url("fonts/Geist-Variable.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Geist Mono";
+      src: url("fonts/GeistMono-Variable.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    body {
+      min-height: 100vh;
+    }
+
+    /* Top chrome bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-12) var(--space-24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-16);
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-12);
+    }
+
+    .brand-title {
+      font-size: var(--text-lg);
+      line-height: var(--leading-lg);
+      letter-spacing: var(--tracking-lg);
+      font-weight: 600;
+    }
+
+    .brand-sub {
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      color: var(--text-3);
+    }
+
+    .app-switcher {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .app-btn {
+      height: var(--h-control);
+      padding: 0 var(--space-12);
+      border-radius: var(--radius-control);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-2);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-8);
+      cursor: pointer;
+    }
+
+    .app-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .app-btn[aria-pressed="true"] {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .app-btn img {
+      width: 18px;
+      height: 18px;
+      display: block;
+      border-radius: var(--radius-xs);
+    }
+
+    .app-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: var(--radius-xs);
+      background: var(--surface-3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .theme-group {
+      display: inline-flex;
+      background: var(--surface-2);
+      padding: 2px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border);
+    }
+
+    .theme-btn {
+      height: var(--h-compact);
+      padding: 0 var(--space-12);
+      border: 0;
+      border-radius: var(--radius-xs);
+      background: transparent;
+      color: var(--text-2);
+      font-family: var(--font-sans);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .theme-btn:hover {
+      color: var(--text);
+    }
+
+    .theme-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Main layout */
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-24);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-32);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-16);
+      margin-bottom: var(--space-12);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: var(--text-lg);
+      line-height: var(--leading-lg);
+      letter-spacing: var(--tracking-lg);
+      font-weight: 600;
+    }
+
+    .section-note {
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      color: var(--text-3);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      padding: var(--space-20);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-16);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-16);
+    }
+
+    /* Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-12);
+    }
+
+    .swatch {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .swatch-chip {
+      height: 56px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: var(--space-8);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .swatch-meta {
+      padding: var(--space-8) var(--space-12);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .swatch-name {
+      font-size: var(--text-xs);
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .accent-row {
+      margin-top: var(--space-16);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-12);
+    }
+
+    /* Type scale */
+    .type-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 140px;
+      align-items: baseline;
+      gap: var(--space-16);
+      padding: var(--space-12) 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .type-row:last-child {
+      border-bottom: 0;
+    }
+
+    .type-meta {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--text-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Controls */
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-20);
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-12);
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      height: var(--h-control);
+      padding: 0 var(--space-12);
+      border-radius: var(--radius-control);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-8);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent-fill);
+      color: var(--on-accent);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-2);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-2);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--error);
+    }
+
+    .btn-danger:hover {
+      background: var(--surface-2);
+      border-color: var(--error);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-16);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .field label {
+      font-size: var(--text-xs);
+      font-weight: 500;
+      color: var(--text-2);
+    }
+
+    .input,
+    .select {
+      height: var(--h-control);
+      padding: 0 var(--space-12);
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+    }
+
+    .input:focus,
+    .select:focus {
+      outline: var(--focus-width) solid var(--accent-text);
+      outline-offset: var(--focus-offset);
+    }
+
+    .checks-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-24);
+      flex-wrap: wrap;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-8);
+      font-size: var(--text-sm);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .check-box {
+      width: 16px;
+      height: 16px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-strong);
+      background: var(--accent-fill);
+      color: var(--on-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toggle-track {
+      width: 36px;
+      height: 20px;
+      border-radius: var(--radius-full);
+      background: var(--accent-fill);
+      padding: 2px;
+      display: inline-flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .toggle-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: var(--radius-full);
+      background: var(--on-accent);
+    }
+
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-2);
+    }
+
+    /* Navigation: sidebar, tabs, context menu */
+    .nav-demo {
+      display: grid;
+      grid-template-columns: 240px 1fr 200px;
+      gap: var(--space-16);
+      align-items: start;
+    }
+
+    .sidebar {
+      width: 240px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      padding: var(--space-12);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sidebar-label {
+      font-size: var(--text-xs);
+      font-weight: 500;
+      color: var(--text-3);
+      padding: var(--space-8) var(--space-12) var(--space-4);
+    }
+
+    .sidebar-row {
+      height: var(--h-control);
+      padding: 0 var(--space-12);
+      border-radius: var(--radius-control);
+      display: flex;
+      align-items: center;
+      gap: var(--space-8);
+      font-size: var(--text-sm);
+      color: var(--text-2);
+      text-decoration: none;
+    }
+
+    .sidebar-row:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .sidebar-row.is-active {
+      background: var(--accent-soft);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .tab-strip {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0;
+    }
+
+    .tab-item {
+      height: var(--h-touch);
+      padding: 0 var(--space-12);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-8);
+      font-size: var(--text-sm);
+      color: var(--text-2);
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+    }
+
+    .tab-item.is-active {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .menu-popover {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: var(--space-4);
+      box-shadow: var(--popover-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .menu-row {
+      height: var(--h-compact);
+      padding: 0 var(--space-8);
+      border-radius: var(--radius-xs);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: var(--text-sm);
+      color: var(--text);
+    }
+
+    .menu-row.is-hover {
+      background: var(--surface-2);
+    }
+
+    .menu-sep {
+      height: 1px;
+      background: var(--border);
+      margin: var(--space-4) 0;
+    }
+
+    /* Content: list table, badges, stat tile */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--space-16);
+      align-items: start;
+    }
+
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      overflow: hidden;
+    }
+
+    .table-head,
+    .table-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 110px 90px;
+      align-items: center;
+      gap: var(--space-12);
+      padding: 0 var(--space-16);
+      height: 40px;
+      border-bottom: 1px solid var(--border);
+      font-size: var(--text-sm);
+    }
+
+    .table-head {
+      background: var(--surface-2);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      color: var(--text-2);
+      height: 36px;
+    }
+
+    .table-row:last-child {
+      border-bottom: 0;
+    }
+
+    .table-row.is-selected {
+      background: var(--accent-soft);
+    }
+
+    .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 var(--space-8);
+      border-radius: var(--radius-control);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .badge-ok { color: var(--ok); }
+    .badge-warn { color: var(--warn); }
+    .badge-error { color: var(--error); }
+
+    .stat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-12);
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      padding: var(--space-16) var(--space-20);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .stat-label {
+      font-size: var(--text-xs);
+      color: var(--text-2);
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: var(--text-display);
+      line-height: var(--leading-display);
+      letter-spacing: var(--tracking-display);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-delta {
+      font-size: var(--text-xs);
+      color: var(--ok);
+    }
+
+    /* App moment card */
+    .moment-panel {
+      display: none;
+    }
+
+    .moment-panel.is-visible {
+      display: block;
+    }
+
+    .moment-calc {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: var(--space-16);
+      align-items: stretch;
+    }
+
+    .calc-display {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: var(--space-20);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 140px;
+    }
+
+    .calc-expr {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: var(--text-2);
+      text-align: right;
+    }
+
+    .calc-res {
+      font-family: var(--font-mono);
+      font-size: var(--text-hero);
+      line-height: var(--leading-hero);
+      font-weight: 600;
+      color: var(--text);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-keys {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-8);
+    }
+
+    .calc-key {
+      height: 40px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .calc-key-eq {
+      background: var(--signal-fill);
+      color: var(--on-signal);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .notepad-frame {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .notepad-tabs {
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      padding: 0 var(--space-8);
+      gap: var(--space-4);
+    }
+
+    .notepad-tab {
+      height: 36px;
+      padding: 0 var(--space-12);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-8);
+      font-size: var(--text-xs);
+      color: var(--text-2);
+    }
+
+    .notepad-tab.is-active {
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .unsaved-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: var(--radius-full);
+      background: var(--signal);
+    }
+
+    .notepad-body {
+      padding: var(--space-16) var(--space-20);
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      line-height: 22px;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 2px;
+      height: 15px;
+      background: var(--accent);
+      vertical-align: text-bottom;
+      margin-left: 1px;
+    }
+
+    .moment-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-12) var(--space-16);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      background: var(--bg);
+    }
+
+    .signal-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-8);
+      border-radius: var(--radius-control);
+      background: var(--signal-fill);
+      color: var(--on-signal);
+      font-size: var(--text-xs);
+      font-weight: 500;
+    }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 960px) {
+      .swatch-grid,
+      .accent-row,
+      .grid-2,
+      .nav-demo,
+      .content-grid,
+      .moment-calc,
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-title">Suite Design System</div>
+        <div class="brand-sub" id="active-meta">Calculator · Dark</div>
+      </div>
+
+      <nav class="app-switcher" aria-label="Application preview">
+        <button class="app-btn" data-pick-app="shelf" aria-pressed="false">
+          <img src="assets/logos/shelf.svg" alt=""> Shelf
+        </button>
+        <button class="app-btn" data-pick-app="calculator" aria-pressed="true">
+          <img src="assets/logos/calculator.svg" alt=""> Calculator
+        </button>
+        <button class="app-btn" data-pick-app="notepad" aria-pressed="false">
+          <img src="assets/logos/notepad.svg" alt=""> Notepad
+        </button>
+        <button class="app-btn" data-pick-app="clip" aria-pressed="false">
+          <img src="assets/logos/clip.svg" alt=""> Clip
+        </button>
+        <button class="app-btn" data-pick-app="forma" aria-pressed="false">
+          <img src="assets/logos/forma.svg" alt=""> Forma
+        </button>
+        <button class="app-btn" data-pick-app="pandora" aria-pressed="false">
+          <span class="app-dot">P</span> pandora
+        </button>
+      </nav>
+
+      <div class="theme-group" role="group" aria-label="Color theme">
+        <button class="theme-btn" data-pick-theme="light" aria-pressed="false">Light</button>
+        <button class="theme-btn" data-pick-theme="dark" aria-pressed="true">Dark</button>
+        <button class="theme-btn" data-pick-theme="system" aria-pressed="false">System</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- 1. Palette -->
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">Palette and contrast</h2>
+        <span class="section-note">Shared warm-graphite neutrals; only the app accent pair changes</span>
+      </div>
+      <div class="panel">
+        <div class="swatch-grid" id="neutral-swatches"></div>
+        <div class="accent-row" id="accent-swatches"></div>
+      </div>
+    </section>
+
+    <!-- 2. Type scale -->
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">Typography</h2>
+        <span class="section-note">Geist + Geist Mono · weights 400, 500, 600 · sentence case</span>
+      </div>
+      <div class="panel">
+        <div class="type-row">
+          <span class="type-meta">hero 32/40</span>
+          <span style="font-size: var(--text-hero); line-height: var(--leading-hero); letter-spacing: var(--tracking-hero); font-weight: 600;">Exact calculation without clutter</span>
+          <span class="type-meta num">−0.02em · 600</span>
+        </div>
+        <div class="type-row">
+          <span class="type-meta">display 24/32</span>
+          <span style="font-size: var(--text-display); line-height: var(--leading-display); letter-spacing: var(--tracking-display); font-weight: 600;">Workspace inventory</span>
+          <span class="type-meta num">−0.02em · 600</span>
+        </div>
+        <div class="type-row">
+          <span class="type-meta">title 20/28</span>
+          <span style="font-size: var(--text-title); line-height: var(--leading-title); letter-spacing: var(--tracking-title); font-weight: 600;">Recent releases</span>
+          <span class="type-meta num">−0.01em · 600</span>
+        </div>
+        <div class="type-row">
+          <span class="type-meta">md 14/20</span>
+          <span style="font-size: var(--text-md); line-height: var(--leading-md); color: var(--text-2);">Web body text stays on warm graphite so colored content reads clearly.</span>
+          <span class="type-meta num">0em · 400</span>
+        </div>
+        <div class="type-row">
+          <span class="type-meta">mono tabular</span>
+          <span class="mono" style="font-size: var(--text-md); line-height: var(--leading-md);">14,820.50 &nbsp;|&nbsp; 0x0E94B4 &nbsp;|&nbsp; 2026-12-16 10:24</span>
+          <span class="type-meta num">tabular-nums</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Controls -->
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">Controls</h2>
+        <span class="section-note">32px control height · 6px radius · 16px Lucide stroke 1.5</span>
+      </div>
+      <div class="panel controls-stack">
+        <div class="btn-row">
+          <button class="btn btn-primary">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            Save entry
+          </button>
+          <button class="btn btn-secondary">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+          <button class="btn btn-ghost">Reset view</button>
+          <button class="btn btn-danger">
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+            Remove item
+          </button>
+          <span style="margin-left: auto; display: inline-flex; gap: 6px; align-items: center; color: var(--text-3); font-size: var(--text-xs);">
+            Command bar <kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd>
+          </span>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="f-name">Filter expression</label>
+            <input id="f-name" class="input" type="text" value="M3x12 socket head cap screw">
+          </div>
+          <div class="field">
+            <label for="f-unit">Unit system</label>
+            <select id="f-unit" class="select">
+              <option>Metric (mm / g)</option>
+              <option>Imperial (in / oz)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="checks-row">
+          <span class="check-label">
+            <span class="check-box" aria-hidden="true">
+              <svg class="icon" style="width:12px;height:12px" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            Follow Windows theme
+          </span>
+          <span class="check-label">
+            <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+            Auto-compress screenshots
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Navigation + Ink Tab signature -->
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">Navigation and ink tab</h2>
+        <span class="section-note">3px ink tab marks the single active item in every app</span>
+      </div>
+      <div class="nav-demo">
+        <aside class="sidebar" aria-label="Sample sidebar">
+          <div class="sidebar-label">Workspace</div>
+          <a class="sidebar-row is-active ink-tab" href="#nav">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Overview
+          </a>
+          <a class="sidebar-row" href="#nav">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            History
+          </a>
+          <a class="sidebar-row" href="#nav">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Preferences
+          </a>
+        </aside>
+
+        <div class="panel">
+          <div class="tab-strip" role="tablist">
+            <button class="tab-item is-active ink-tab-h" role="tab" aria-selected="true">General</button>
+            <button class="tab-item" role="tab" aria-selected="false">Shortcuts</button>
+            <button class="tab-item" role="tab" aria-selected="false">Storage</button>
+          </div>
+          <p style="margin: var(--space-16) 0 0; font-size: var(--text-sm); color: var(--text-2);">
+            Active rows and tabs share the same 3px ink tab. Everything else stays neutral so the active mark reads in one glance.
+          </p>
+        </div>
+
+        <div class="menu-popover" role="menu">
+          <div class="menu-row is-hover"><span>Copy result</span><span class="kbd">Ctrl C</span></div>
+          <div class="menu-row"><span>Pin window</span><span class="kbd">Ctrl P</span></div>
+          <div class="menu-sep"></div>
+          <div class="menu-row" style="color: var(--error);"><span>Clear history</span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Content: table + stat tiles -->
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">Content rows and status</h2>
+        <span class="section-note">Dense 40px rows, right-aligned tabular figures, muted status badges</span>
+      </div>
+      <div class="content-grid">
+        <div class="table-card">
+          <div class="table-head">
+            <span>Item</span>
+            <span>Status</span>
+            <span class="num">Size</span>
+            <span class="num">Qty</span>
+          </div>
+          <div class="table-row is-selected ink-tab">
+            <span>M3 × 12 SHCS Black Oxide</span>
+            <span><span class="badge badge-ok">In stock</span></span>
+            <span class="num">12 mm</span>
+            <span class="num">148</span>
+          </div>
+          <div class="table-row">
+            <span>608-2RS Bearing</span>
+            <span><span class="badge badge-warn">Low stock</span></span>
+            <span class="num">22 mm</span>
+            <span class="num">6</span>
+          </div>
+          <div class="table-row">
+            <span>GT2 Timing Belt 6mm</span>
+            <span><span class="badge badge-error">Out</span></span>
+            <span class="num">1,200 mm</span>
+            <span class="num">0</span>
+          </div>
+        </div>
+
+        <div class="stat-stack">
+          <div class="stat-card">
+            <span class="stat-label">Tracked builds</span>
+            <span class="stat-value">42</span>
+            <span class="stat-delta">+4 vs last week</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Saved clipboard space</span>
+            <span class="stat-value">184 MB</span>
+            <span class="stat-delta">+26 MB vs last week</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. App moment -->
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">App moment</h2>
+        <span class="section-note">Signal colour appears at most once per screen inside the app's own content</span>
+      </div>
+
+      <div class="panel moment-panel is-visible" data-moment="calculator">
+        <div class="moment-calc">
+          <div class="calc-display">
+            <div class="calc-expr">248.5 × cos(30°) + 12.4</div>
+            <div class="calc-res">227.607</div>
+          </div>
+          <div class="calc-keys">
+            <div class="calc-key">7</div><div class="calc-key">8</div><div class="calc-key">9</div>
+            <div class="calc-key">4</div><div class="calc-key">5</div><div class="calc-key">6</div>
+            <div class="calc-key">1</div><div class="calc-key">2</div><div class="calc-key calc-key-eq">=</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel moment-panel" data-moment="notepad">
+        <div class="notepad-frame">
+          <div class="notepad-tabs">
+            <div class="notepad-tab is-active ink-tab-h">
+              <span>release-notes.md</span>
+              <span class="unsaved-dot" title="Unsaved changes"></span>
+            </div>
+            <div class="notepad-tab">README.md</div>
+          </div>
+          <div class="notepad-body">
+            <div># Keyboard navigation</div>
+            <div style="color: var(--text-2);">Focus moves cleanly from the tab strip into the editor<span class="caret"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel moment-panel" data-moment="shelf">
+        <div class="moment-row">
+          <div>
+            <div style="font-weight: 500;">Calculator v0.4.2</div>
+            <div style="font-size: var(--text-xs); color: var(--text-2);">Portable zip · 6.4 MB · SHA-256 verified</div>
+          </div>
+          <span class="signal-pill">Update available</span>
+        </div>
+      </div>
+
+      <div class="panel moment-panel" data-moment="clip">
+        <div class="moment-row">
+          <div>
+            <div style="font-weight: 500;">Screenshot_2026-12-16.webp</div>
+            <div class="mono" style="font-size: var(--text-xs); color: var(--text-2);">2,410 KB → 382 KB · 84% saved</div>
+          </div>
+          <span class="signal-pill">Compressed</span>
+        </div>
+      </div>
+
+      <div class="panel moment-panel" data-moment="forma">
+        <div class="moment-row">
+          <div>
+            <div style="font-weight: 500;">Extruder carriage v3</div>
+            <div class="mono" style="font-size: var(--text-xs); color: var(--text-2);">PETG · 42.6 g · 3 h 18 m · 14 BOM parts</div>
+          </div>
+          <span class="signal-pill">Ready to slice</span>
+        </div>
+      </div>
+
+      <div class="panel moment-panel" data-moment="pandora">
+        <div class="moment-row">
+          <div>
+            <div style="font-weight: 500;">DRV8825 Stepper Driver</div>
+            <div class="mono" style="font-size: var(--text-xs); color: var(--text-2);">Bin B-04 · 2 remaining (min 5)</div>
+          </div>
+          <span class="signal-pill">Low stock</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const html = document.documentElement;
+    const params = new URLSearchParams(location.search);
+    const metaEl = document.getElementById('active-meta');
+    const appNames = {
+      shelf: 'Shelf',
+      calculator: 'Calculator',
+      notepad: 'Notepad',
+      clip: 'Clip',
+      forma: 'Forma',
+      pandora: 'pandora',
+    };
+
+    function currentEffectiveMode() {
+      const t = html.getAttribute('data-theme');
+      if (t === 'light' || t === 'dark') return t;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    function readVar(name) {
+      return getComputedStyle(html).getPropertyValue(name).trim().toUpperCase();
+    }
+
+    function luminance(hex) {
+      if (!hex.startsWith('#') || hex.length !== 7) return 0;
+      const rgb = [0, 2, 4].map((i) => {
+        const c = parseInt(hex.slice(1 + i, 3 + i), 16) / 255;
+        return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+    }
+
+    function ratio(a, b) {
+      const l1 = luminance(a);
+      const l2 = luminance(b);
+      return ((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)).toFixed(2);
+    }
+
+    const INK_DARK = '#141413';
+    const INK_WHITE = '#FFFFFF';
+
+    function renderSwatches() {
+      const neutralGrid = document.getElementById('neutral-swatches');
+      const accentGrid = document.getElementById('accent-swatches');
+      const bg = readVar('--bg');
+      const text = readVar('--text');
+
+      const neutrals = [
+        ['bg', '--bg', text],
+        ['surface', '--surface', text],
+        ['surface-2', '--surface-2', text],
+        ['border', '--border', text],
+        ['text', '--text', bg],
+        ['text-2', '--text-2', bg],
+      ];
+
+      neutralGrid.innerHTML = neutrals
+        .map(([label, v, contrastAgainst]) => {
+          const hex = readVar(v);
+          const r = v.startsWith('--text') ? ratio(hex, contrastAgainst) + ':1' : '';
+          return `<div class="swatch">
+            <div class="swatch-chip" style="background: var(${v}); color: ${contrastAgainst};">${r}</div>
+            <div class="swatch-meta">
+              <span class="swatch-name">${label}</span>
+              <span class="swatch-hex">${hex}</span>
+            </div>
+          </div>`;
+        })
+        .join('');
+
+      const onAccent = readVar('--on-accent');
+      const onSignal = readVar('--on-signal');
+      const accents = [
+        ['accent', '--accent', ratio(readVar('--accent'), INK_WHITE) >= ratio(readVar('--accent'), INK_DARK) ? INK_WHITE : INK_DARK],
+        ['accent-fill', '--accent-fill', onAccent],
+        ['accent-text', '--accent-text', bg],
+        ['signal-fill', '--signal-fill', onSignal],
+        ['signal-text', '--signal-text', bg],
+      ];
+
+      accentGrid.innerHTML = accents
+        .map(([label, v, fg]) => {
+          const hex = readVar(v);
+          const r = ratio(hex, fg);
+          const isText = label.endsWith('-text');
+          const style = isText
+            ? `background: var(--bg); color: var(${v}); font-weight: 600;`
+            : `background: var(${v}); color: ${fg};`;
+          return `<div class="swatch">
+            <div class="swatch-chip" style="${style}">${isText ? 'Aa ' : ''}${r}:1</div>
+            <div class="swatch-meta">
+              <span class="swatch-name">${label}</span>
+              <span class="swatch-hex">${hex}</span>
+            </div>
+          </div>`;
+        })
+        .join('');
+    }
+
+    function setApp(appId) {
+      if (!appNames[appId]) return;
+      html.setAttribute('data-app', appId);
+      document.querySelectorAll('[data-pick-app]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.dataset.pickApp === appId ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-moment]').forEach((el) => {
+        el.classList.toggle('is-visible', el.dataset.moment === appId);
+      });
+      updateMeta();
+      renderSwatches();
+    }
+
+    function setTheme(theme) {
+      if (theme === 'system') {
+        html.removeAttribute('data-theme');
+      } else {
+        html.setAttribute('data-theme', theme);
+      }
+      document.querySelectorAll('[data-pick-theme]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.dataset.pickTheme === theme ? 'true' : 'false');
+      });
+      updateMeta();
+      renderSwatches();
+    }
+
+    function updateMeta() {
+      const app = html.getAttribute('data-app');
+      const mode = currentEffectiveMode();
+      metaEl.textContent = `${appNames[app]} · ${mode.charAt(0).toUpperCase() + mode.slice(1)}`;
+    }
+
+    document.querySelectorAll('[data-pick-app]').forEach((btn) => {
+      btn.addEventListener('click', () => setApp(btn.dataset.pickApp));
+    });
+
+    document.querySelectorAll('[data-pick-theme]').forEach((btn) => {
+      btn.addEventListener('click', () => setTheme(btn.dataset.pickTheme));
+    });
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+      if (!html.hasAttribute('data-theme')) {
+        updateMeta();
+        renderSwatches();
+      }
+    });
+
+    const initialApp = params.get('app') || 'calculator';
+    const initialTheme = params.get('theme') || 'dark';
+    setTheme(initialTheme);
+    setApp(initialApp);
+  </script>
+</body>
+</html>

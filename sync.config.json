@@ -1,0 +1,67 @@
+{
+  "targets": [
+    {
+      "name": "Calculator",
+      "kind": "rust",
+      "source": "dist/rust/suite-tokens",
+      "dest": "../Calculator/vendor/suite-tokens",
+      "include": ["Cargo.toml", "src/lib.rs"],
+      "copies": [
+        { "from": "fonts/Geist[wght].ttf", "to": "../Calculator/vendor/suite-tokens/fonts/Geist.ttf" },
+        { "from": "fonts/GeistMono[wght].ttf", "to": "../Calculator/vendor/suite-tokens/fonts/GeistMono.ttf" }
+      ]
+    },
+    {
+      "name": "Shelf",
+      "kind": "rust",
+      "source": "dist/rust/suite-tokens",
+      "dest": "../Shelf/vendor/suite-tokens",
+      "include": ["Cargo.toml", "src/lib.rs"],
+      "copies": [
+        { "from": "fonts/Geist[wght].ttf", "to": "../Shelf/vendor/suite-tokens/fonts/Geist.ttf" },
+        { "from": "fonts/GeistMono[wght].ttf", "to": "../Shelf/vendor/suite-tokens/fonts/GeistMono.ttf" }
+      ]
+    },
+    {
+      "name": "Notepad",
+      "kind": "rust",
+      "source": "dist/rust/suite-tokens",
+      "dest": "../Notepad/vendor/suite-tokens",
+      "include": ["Cargo.toml", "src/lib.rs"],
+      "copies": [
+        { "from": "fonts/Geist[wght].ttf", "to": "../Notepad/vendor/suite-tokens/fonts/Geist.ttf" },
+        { "from": "fonts/GeistMono[wght].ttf", "to": "../Notepad/vendor/suite-tokens/fonts/GeistMono.ttf" }
+      ]
+    },
+    {
+      "name": "Clip",
+      "kind": "rust",
+      "source": "dist/rust/suite-tokens",
+      "dest": "../Clip/vendor/suite-tokens",
+      "include": ["Cargo.toml", "src/lib.rs"],
+      "copies": [
+        { "from": "fonts/Geist[wght].ttf", "to": "../Clip/vendor/suite-tokens/fonts/Geist.ttf" },
+        { "from": "fonts/GeistMono[wght].ttf", "to": "../Clip/vendor/suite-tokens/fonts/GeistMono.ttf" }
+      ]
+    },
+    {
+      "name": "Forma",
+      "kind": "web-css",
+      "copies": [
+        { "from": "dist/web/tokens.css", "to": "../Forma/ui/src/design/tokens.css" },
+        { "from": "dist/web/base.css", "to": "../Forma/ui/src/design/base.css" },
+        { "from": "fonts/Geist-Variable.woff2", "to": "../Forma/ui/src/design/fonts/Geist-Variable.woff2" },
+        { "from": "fonts/GeistMono-Variable.woff2", "to": "../Forma/ui/src/design/fonts/GeistMono-Variable.woff2" }
+      ]
+    },
+    {
+      "name": "pandora",
+      "kind": "web-tailwind",
+      "copies": [
+        { "from": "dist/web/tokens.css", "to": "../pandora/packages/ui/src/styles/suite/tokens.css" },
+        { "from": "dist/web/tailwind.css", "to": "../pandora/packages/ui/src/styles/suite/tailwind.css" },
+        { "from": "dist/web/base.css", "to": "../pandora/packages/ui/src/styles/suite/base.css" }
+      ]
+    }
+  ]
+}
