@@ -94,6 +94,16 @@ A single source of truth for the look, spacing, typography, and accent colours a
 - **Svelte / Web (`Forma`):** import `tokens.css` and `base.css`, set `data-app="forma"` on `<html>`, and toggle `data-theme="light" | "dark"` (or omit to follow OS).
 - **Next.js + Tailwind v4 (`pandora`):** import `tokens.css`, `tailwind.css`, and `base.css` in `globals.css`, and set `data-app="pandora"` on `<html>`.
 
+## One theme file for every app
+
+The desktop apps read `<config>/suite/theme.toml` at start and again when their window gets the focus:
+
+- Windows `%APPDATA%\devDocs404\suite\theme.toml`
+- macOS `~/Library/Application Support/devDocs404/suite/theme.toml`
+- Linux `$XDG_CONFIG_HOME/devdocs404/suite/theme.toml` (or `~/.config/...`)
+
+`[colors]` applies to light and dark, `[light]` and `[dark]` to one of them. Only what the file names changes, so each app keeps its own accent unless the file sets `accent`. Without the file nothing changes, and every app has a "Use suite theme" setting to ignore it. `SUITE_CONFIG_DIR` replaces the config folder for tests. The web apps do not read it.
+
 ## Adding a New App
 
 1. Add a new entry under `"apps"` in `tokens.json` with `name`, `role`, `accent`, `signal`, and `logo`.

@@ -3,6 +3,7 @@
     {
       "name": "Calculator",
       "kind": "rust",
+      "theme": { "dest": "../Calculator/vendor/suite-theme", "tokens": "../suite-tokens" },
       "source": "dist/rust/suite-tokens",
       "dest": "../Calculator/vendor/suite-tokens",
       "include": ["Cargo.toml", "src/lib.rs"],
@@ -14,6 +15,7 @@
     {
       "name": "Shelf",
       "kind": "rust",
+      "theme": { "dest": "../Shelf/vendor/suite-theme", "tokens": "../suite-tokens" },
       "source": "dist/rust/suite-tokens",
       "dest": "../Shelf/vendor/suite-tokens",
       "include": ["Cargo.toml", "src/lib.rs"],
@@ -25,6 +27,8 @@
     {
       "name": "Notepad",
       "kind": "rust",
+      "theme": { "dest": "../Notepad/crates/suite-theme", "tokens": "../../vendor/suite-tokens" },
+      "ui": { "dest": "../Notepad/crates/suite-ui", "tokens": "../../vendor/suite-tokens" },
       "source": "dist/rust/suite-tokens",
       "dest": "../Notepad/vendor/suite-tokens",
       "include": ["Cargo.toml", "src/lib.rs"],
@@ -36,6 +40,7 @@
     {
       "name": "Clip",
       "kind": "rust",
+      "theme": { "dest": "../Clip/vendor/suite-theme", "tokens": "../suite-tokens" },
       "source": "dist/rust/suite-tokens",
       "dest": "../Clip/vendor/suite-tokens",
       "include": ["Cargo.toml", "src/lib.rs"],

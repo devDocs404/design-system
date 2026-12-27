@@ -35,6 +35,32 @@ function expandTarget(t) {
       });
     }
   }
+  // suite-ui, for the apps that draw with it. Its paths to the tokens and the font differ here.
+  if (t.ui) {
+    const src = path.resolve(ROOT, 'rust/suite-ui');
+    for (const rel of ['Cargo.toml', ...fs.readdirSync(path.join(src, 'src')).map((f) => `src/${f}`)]) {
+      out.push({
+        from: path.join(src, rel),
+        to: path.resolve(ROOT, t.ui.dest, rel),
+        replace:
+          rel === 'Cargo.toml'
+            ? ['../../dist/rust/suite-tokens', t.ui.tokens]
+            : rel === 'src/tests.rs'
+              ? ['../../../fonts/Geist[wght].ttf', `../${t.ui.tokens}/fonts/Geist.ttf`]
+              : null,
+      });
+    }
+  }
+  // suite-theme's source lives here; only its path to suite-tokens differs per app.
+  if (t.theme) {
+    for (const rel of ['Cargo.toml', 'src/lib.rs', 'src/conf.rs', 'src/shared.rs']) {
+      out.push({
+        from: path.resolve(ROOT, 'rust/suite-theme', rel),
+        to: path.resolve(ROOT, t.theme.dest, rel),
+        replace: rel === 'Cargo.toml' ? ['../../dist/rust/suite-tokens', t.theme.tokens] : null,
+      });
+    }
+  }
   return out;
 }
 
@@ -45,13 +71,17 @@ for (const target of config.targets) {
   const exists = fs.existsSync(projectRoot);
   console.log(`\n[${target.name}] (${target.kind}) root=${projectRoot} exists=${exists}`);
 
-  for (const { from, to } of expandTarget(target)) {
+  // An app that is not checked out here has nothing to check or write.
+  if (!exists && mode !== 'dry-run') continue;
+
+  for (const { from, to, replace } of expandTarget(target)) {
     if (!fs.existsSync(from)) {
       console.error(`  ERROR missing source: ${from}`);
       process.exit(1);
     }
 
-    const srcBuf = fs.readFileSync(from);
+    let srcBuf = fs.readFileSync(from);
+    if (replace) srcBuf = Buffer.from(srcBuf.toString('utf8').replace(replace[0], replace[1]));
     const dstExists = fs.existsSync(to);
     const matches = dstExists && Buffer.compare(srcBuf, fs.readFileSync(to)) === 0;
     const status = !dstExists ? 'NEW' : matches ? 'OK' : 'STALE';
@@ -66,7 +96,7 @@ for (const target of config.targets) {
         console.log(`  OK    ${to}`);
       } else {
         fs.mkdirSync(path.dirname(to), { recursive: true });
-        fs.copyFileSync(from, to);
+        fs.writeFileSync(to, srcBuf);
         console.log(`  WRITE ${to}`);
       }
     }

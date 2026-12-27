@@ -12,6 +12,7 @@ const DIST = path.join(ROOT, 'dist');
 const WEB_DIR = path.join(DIST, 'web');
 const RUST_DIR = path.join(DIST, 'rust', 'suite-tokens');
 const RUST_SRC_DIR = path.join(RUST_DIR, 'src');
+const THEME_DIR = path.join(DIST, 'themes');
 
 const MIN_CONTRAST = 4.5;
 const INK_DARK = '#141413';
@@ -260,6 +261,7 @@ if (failed > 0) {
 
 fs.mkdirSync(WEB_DIR, { recursive: true });
 fs.mkdirSync(RUST_SRC_DIR, { recursive: true });
+fs.mkdirSync(THEME_DIR, { recursive: true });
 
 function fontStack(primary, fallbacks) {
   const q = (s) => (/[\s-]/.test(s) && s !== 'system-ui' && s !== 'sans-serif' && s !== 'monospace' && s !== 'ui-monospace' ? `"${s}"` : s);
@@ -761,6 +763,28 @@ mod tests {
   return { cargoToml, libRs: lines.join('\n') };
 }
 
+// The built-in neutrals as theme files. No accent: every app keeps its own.
+function themeColors(mode) {
+  const n = tokens.neutrals[mode];
+  const roles = { ...n, editor_bg: mode === 'dark' ? n.bg : n.surface, editor_text: n.text, ...tokens.semantic[mode] };
+  return Object.entries(roles).map(([k, v]) => `${k.replaceAll('-', '_')} = "${v.toUpperCase()}"`);
+}
+
+function buildThemeFile(name, sections) {
+  const lines = [`# ${HEADER_BANNER}`, '# Copy to <config>/suite/theme.toml and change what you like. Add accent = "#RRGGBB"', '# under [colors] to give every app the same accent.', `name = "${name}"`];
+  for (const [section, mode] of sections) lines.push('', `[${section}]`, ...themeColors(mode));
+  return lines.join('\n') + '\n';
+}
+
+for (const [file, name, sections] of [
+  ['theme.toml', 'Suite', [['light', 'light'], ['dark', 'dark']]],
+  ['suite-light.toml', 'Suite light', [['colors', 'light']]],
+  ['suite-dark.toml', 'Suite dark', [['colors', 'dark']]],
+]) {
+  const base = file === 'theme.toml' ? '' : `base = "${file.slice(0, -5)}"\n`;
+  fs.writeFileSync(path.join(THEME_DIR, file), buildThemeFile(name, sections).replace(/^name = .*\n/m, (l) => l + base), 'utf8');
+}
+
 fs.writeFileSync(path.join(WEB_DIR, 'tokens.css'), buildTokensCss(), 'utf8');
 fs.writeFileSync(path.join(WEB_DIR, 'tailwind.css'), buildTailwindCss(), 'utf8');
 fs.writeFileSync(path.join(WEB_DIR, 'base.css'), buildBaseCss(), 'utf8');
@@ -780,4 +804,5 @@ console.log('  dist/web/tokens.css');
 console.log('  dist/web/tailwind.css');
 console.log('  dist/web/base.css');
 console.log('  dist/rust/suite-tokens/{Cargo.toml,src/lib.rs}');
+console.log('  dist/themes/{theme,suite-light,suite-dark}.toml');
 console.log('  dist/tokens.resolved.json');
